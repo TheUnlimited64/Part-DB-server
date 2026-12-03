@@ -1,0 +1,54 @@
+{% extends 'lending/base.html.twig' %}
+
+{% block lending_title %}{{ 'lending.open'|trans }}{% endblock %}
+
+{% block lending_content %}
+    {% if loans is empty %}
+        <p>{{ 'lending.open_empty'|trans }}</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'lending.part'|trans }}</th>
+                        {% if show_borrowers %}
+                            <th scope="col">{{ 'lending.borrower_name'|trans }}</th>
+                            <th scope="col">{{ 'lending.borrower_email'|trans }}</th>
+                        {% endif %}
+                        {% if show_dates %}
+                            <th scope="col">{{ 'lending.lent_on'|trans }}</th>
+                            <th scope="col">{{ 'lending.due_on'|trans }}</th>
+                        {% endif %}
+                        {% if can_return %}<th scope="col">{{ 'lending.actions'|trans }}</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in loans %}
+                        <tr{% if loan.overdue %} class="table-danger"{% endif %}>
+                            <th scope="row"><a href="{{ path('part_info', {id: loan.part_id}) }}">{{ loan.name }}</a></th>
+                            {% if show_borrowers %}
+                                <td>{{ loan.borrower_name }}</td>
+                                <td>{{ loan.borrower_email }}</td>
+                            {% endif %}
+                            {% if show_dates %}
+                                <td><time datetime="{{ loan.lent_on }}">{{ loan.lent_date|format_date('short', timezone: false) }}</time></td>
+                                <td>
+                                    <time datetime="{{ loan.due_on }}">{{ loan.due_date|format_date('short', timezone: false) }}</time>
+                                    {% if loan.overdue %}<span class="fw-semibold">{{ 'lending.overdue'|trans }}</span>{% endif %}
+                                </td>
+                            {% endif %}
+                            {% if can_return %}
+                                <td>
+                                    <form method="post" action="{{ path('lending_return', {id: loan.part_id, loanId: loan.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('lending_return_' ~ loan.id) }}">
+                                        <button class="btn btn-sm btn-outline-primary" type="submit">{{ 'lending.return'|trans }}</button>
+                                    </form>
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

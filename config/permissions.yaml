@@ -73,6 +73,25 @@ perms: # Here comes a list with all Permission names (they have a perm_[name] co
         apiTokenRole: ROLE_API_EDIT
 
 
+  lending:
+    group: "data"
+    label: "lending.permissions"
+    operations:
+      view_catalogue:
+        label: "lending.permission.view_catalogue"
+      view_availability:
+        label: "lending.permission.view_availability"
+      view_due_dates:
+        label: "lending.permission.view_due_dates"
+      view_borrower:
+        label: "lending.permission.view_borrower"
+      checkout:
+        label: "lending.permission.checkout"
+      return:
+        label: "lending.permission.return"
+      manage_categories:
+        label: "lending.permission.manage_categories"
+
   storelocations: &PART_CONTAINING
     label: "[[Storage_location]]"
     group: "data"

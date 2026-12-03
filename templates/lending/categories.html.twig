@@ -1,0 +1,37 @@
+{% extends 'lending/base.html.twig' %}
+
+{% block lending_title %}{{ 'lending.categories'|trans }}{% endblock %}
+
+{% block lending_content %}
+    <p>{{ 'lending.category_help'|trans }}</p>
+    {% if categories is empty %}
+        <p>{{ 'lending.categories_empty'|trans }}</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'lending.category'|trans }}</th>
+                        <th scope="col">{{ 'lending.actions'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                        {% set active = category.id in enabled %}
+                        <tr>
+                            <th scope="row">{{ category.path }}</th>
+                            <td>
+                                <form method="post" action="{{ path('lending_category_update', {id: category.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('lending_category_' ~ category.id) }}">
+                                    <button class="btn btn-sm btn-outline-primary" type="submit" name="enable" value="{{ active ? '0' : '1' }}">
+                                        {{ (active ? 'lending.disable' : 'lending.enable')|trans }}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

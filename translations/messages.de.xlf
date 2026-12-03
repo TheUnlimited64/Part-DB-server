@@ -16302,5 +16302,257 @@ Buerklin-API-Authentication-Server:
         <target>Nach dem Erstellen eines neuen Bauteils zum Scanner zurückkehren</target>
       </segment>
     </unit>
+    <unit id="fMgngmB" name="lending.permissions">
+      <segment state="translated">
+        <source>lending.permissions</source>
+        <target>Leihsystem</target>
+      </segment>
+    </unit>
+    <unit id="7ejPvyd" name="lending.permission.view_catalogue">
+      <segment state="translated">
+        <source>lending.permission.view_catalogue</source>
+        <target>Leihbare Einträge sehen</target>
+      </segment>
+    </unit>
+    <unit id="w1Qn8PV" name="lending.permission.view_availability">
+      <segment state="translated">
+        <source>lending.permission.view_availability</source>
+        <target>Verfügbarkeit und Leihgaben sehen</target>
+      </segment>
+    </unit>
+    <unit id="whE1GVE" name="lending.permission.view_due_dates">
+      <segment state="translated">
+        <source>lending.permission.view_due_dates</source>
+        <target>Leihdaten und Überfälligkeit sehen</target>
+      </segment>
+    </unit>
+    <unit id="54kQFA1" name="lending.permission.view_borrower">
+      <segment state="translated">
+        <source>lending.permission.view_borrower</source>
+        <target>Namen und E-Mail-Adressen der Leihnehmenden sehen</target>
+      </segment>
+    </unit>
+    <unit id="orHCtk_" name="lending.permission.checkout">
+      <segment state="translated">
+        <source>lending.permission.checkout</source>
+        <target>Ausleihen eintragen</target>
+      </segment>
+    </unit>
+    <unit id="JUQjblt" name="lending.permission.return">
+      <segment state="translated">
+        <source>lending.permission.return</source>
+        <target>Rückgaben eintragen</target>
+      </segment>
+    </unit>
+    <unit id="D2VWz3E" name="lending.permission.manage_categories">
+      <segment state="translated">
+        <source>lending.permission.manage_categories</source>
+        <target>Leihbare Kategorien verwalten</target>
+      </segment>
+    </unit>
+    <unit id="e7Li60e" name="lending.open">
+      <segment state="translated">
+        <source>lending.open</source>
+        <target>Leihgaben</target>
+      </segment>
+    </unit>
+    <unit id="KFvX7Xu" name="lending.open_empty">
+      <segment state="translated">
+        <source>lending.open_empty</source>
+        <target>Es gibt keine offenen Leihgaben.</target>
+      </segment>
+    </unit>
+    <unit id="aS49VaJ" name="lending.catalogue">
+      <segment state="translated">
+        <source>lending.catalogue</source>
+        <target>Leihbares</target>
+      </segment>
+    </unit>
+    <unit id="WWCYqGX" name="lending.catalogue_empty">
+      <segment state="translated">
+        <source>lending.catalogue_empty</source>
+        <target>Es gibt keine leihbaren Einträge.</target>
+      </segment>
+    </unit>
+    <unit id="Qsp5MEV" name="lending.categories">
+      <segment state="translated">
+        <source>lending.categories</source>
+        <target>Leihbare Kategorien</target>
+      </segment>
+    </unit>
+    <unit id="fSG2zSe" name="lending.category">
+      <segment state="translated">
+        <source>lending.category</source>
+        <target>Kategorie</target>
+      </segment>
+    </unit>
+    <unit id="fdxCvft" name="lending.category_help">
+      <segment state="translated">
+        <source>lending.category_help</source>
+        <target>Aktivieren Sie die Ausleihe für jede Kategorie einzeln. Offene Leihgaben können auch nach der Deaktivierung zurückgegeben werden.</target>
+      </segment>
+    </unit>
+    <unit id="eFNqI2t" name="lending.categories_empty">
+      <segment state="translated">
+        <source>lending.categories_empty</source>
+        <target>Es gibt keine bearbeitbaren Kategorien.</target>
+      </segment>
+    </unit>
+    <unit id="moK9pBd" name="lending.enable">
+      <segment state="translated">
+        <source>lending.enable</source>
+        <target>Ausleihe aktivieren</target>
+      </segment>
+    </unit>
+    <unit id="RIUp_5u" name="lending.disable">
+      <segment state="translated">
+        <source>lending.disable</source>
+        <target>Ausleihe deaktivieren</target>
+      </segment>
+    </unit>
+    <unit id="0OTy6oF" name="lending.part">
+      <segment state="translated">
+        <source>lending.part</source>
+        <target>[[Part]]</target>
+      </segment>
+    </unit>
+    <unit id="YqCCbmz" name="lending.availability">
+      <segment state="translated">
+        <source>lending.availability</source>
+        <target>Verfügbarkeit</target>
+      </segment>
+    </unit>
+    <unit id="S52vxFu" name="lending.actions">
+      <segment state="translated">
+        <source>lending.actions</source>
+        <target>Aktionen</target>
+      </segment>
+    </unit>
+    <unit id="Yeg9h3B" name="lending.status.available">
+      <segment state="translated">
+        <source>lending.status.available</source>
+        <target>Verfügbar</target>
+      </segment>
+    </unit>
+    <unit id="YbXFMPT" name="lending.status.unavailable">
+      <segment state="translated">
+        <source>lending.status.unavailable</source>
+        <target>Nicht verfügbar</target>
+      </segment>
+    </unit>
+    <unit id="K5tRiJ." name="lending.status.loaned">
+      <segment state="translated">
+        <source>lending.status.loaned</source>
+        <target>Ausgeliehen</target>
+      </segment>
+    </unit>
+    <unit id="JNtWKNr" name="lending.borrower_name">
+      <segment state="translated">
+        <source>lending.borrower_name</source>
+        <target>Leihnehmer/in</target>
+      </segment>
+    </unit>
+    <unit id="83jqZkn" name="lending.borrower_email">
+      <segment state="translated">
+        <source>lending.borrower_email</source>
+        <target>E-Mail des Leihnehmers / der Leihnehmerin</target>
+      </segment>
+    </unit>
+    <unit id="DQDeLX_" name="lending.lent_on">
+      <segment state="translated">
+        <source>lending.lent_on</source>
+        <target>Verleihdatum</target>
+      </segment>
+    </unit>
+    <unit id="Nc1AIPi" name="lending.due_on">
+      <segment state="translated">
+        <source>lending.due_on</source>
+        <target>Zurückerwartet bis</target>
+      </segment>
+    </unit>
+    <unit id="A0aC5k." name="lending.overdue">
+      <segment state="translated">
+        <source>lending.overdue</source>
+        <target>Überfällig</target>
+      </segment>
+    </unit>
+    <unit id="xRr_hQ3" name="lending.checkout">
+      <segment state="translated">
+        <source>lending.checkout</source>
+        <target>Ausleihen</target>
+      </segment>
+    </unit>
+    <unit id="tmHMmVl" name="lending.return">
+      <segment state="translated">
+        <source>lending.return</source>
+        <target>Rückgabe eintragen</target>
+      </segment>
+    </unit>
+    <unit id="EiH3zzw" name="lending.checked_out">
+      <segment state="translated">
+        <source>lending.checked_out</source>
+        <target>Ausleihe eingetragen.</target>
+      </segment>
+    </unit>
+    <unit id="yk608r0" name="lending.returned">
+      <segment state="translated">
+        <source>lending.returned</source>
+        <target>Rückgabe eingetragen.</target>
+      </segment>
+    </unit>
+    <unit id="N4hD_cl" name="lending.invalid_future">
+      <segment state="translated">
+        <source>lending.invalid_future</source>
+        <target>Geben Sie das heutige oder ein früheres Datum ein.</target>
+      </segment>
+    </unit>
+    <unit id="H25f_br" name="lending.invalid_due">
+      <segment state="translated">
+        <source>lending.invalid_due</source>
+        <target>Das Rückgabedatum darf nicht vor dem Verleihdatum liegen.</target>
+      </segment>
+    </unit>
+    <unit id="NbLqeiT" name="lending.conflict">
+      <segment state="translated">
+        <source>lending.conflict</source>
+        <target>Der Eintrag ist für diese Aktion nicht mehr verfügbar. Aktualisieren Sie die Liste und prüfen Sie den aktuellen Status.</target>
+      </segment>
+    </unit>
+    <unit id="BSO8oyo" name="lending.stock_locked">
+      <segment state="translated">
+        <source>lending.stock_locked</source>
+        <target>Dieser Eintrag ist ausgeliehen. Tragen Sie die Rückgabe ein, bevor Sie den reservierten Bestand ändern oder den Eintrag löschen.</target>
+      </segment>
+    </unit>
+    <unit id="mkjXP95" name="lending.reminder.subject">
+      <segment state="translated">
+        <source>lending.reminder.subject</source>
+        <target>Erinnerung an die Rückgabe</target>
+      </segment>
+    </unit>
+    <unit id="hBBKXEn" name="lending.reminder.body">
+      <segment state="translated">
+        <source>lending.reminder.body</source>
+        <target>Erinnerung: %part% wird bis zum %date% zurückerwartet.</target>
+      </segment>
+    </unit>
+    <unit id="FArf_bI" name="lending.reminder.no_transport">
+      <segment state="translated">
+        <source>lending.reminder.no_transport</source>
+        <target>Konfigurieren Sie einen Mailtransport, der Erinnerungen zur Ausleihe zustellen kann.</target>
+      </segment>
+    </unit>
+    <unit id="dmUJ7dx" name="lending.reminder.no_manager">
+      <segment state="translated">
+        <source>lending.reminder.no_manager</source>
+        <target>Konfigurieren Sie eine gültige E-Mail-Adresse für die Leihverwaltung.</target>
+      </segment>
+    </unit>
+    <unit id="F5l5Uoz" name="lending.reminder.summary">
+      <segment state="translated">
+        <source>lending.reminder.summary</source>
+        <target>Zustellberechtigt: %ready%. Gesendet: %sent%. Fehlgeschlagen: %failed%.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

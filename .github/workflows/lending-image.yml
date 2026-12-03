@@ -1,0 +1,174 @@
+name: Build Part-DB with lending
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: Upstream Git tag or full commit SHA to build
+        default: aeb70ae55b57bfbf91d4487de5381518690aebf2
+        required: true
+      patch_base:
+        description: Commit immediately before the lending changes on this branch
+        default: aeb70ae55b57bfbf91d4487de5381518690aebf2
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Apply the lending changes to upstream
+        shell: bash
+        env:
+          UPSTREAM_REF: ${{ inputs.upstream }}
+          PATCH_BASE: ${{ inputs.patch_base }}
+        run: |
+          [[ "$PATCH_BASE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$UPSTREAM_REF" =~ ^[0-9a-f]{40}$ || "$UPSTREAM_REF" =~ ^v?[0-9][A-Za-z0-9._-]*$ ]]
+          git merge-base --is-ancestor "$PATCH_BASE" HEAD
+          git diff --binary --full-index "$PATCH_BASE" HEAD > lending.patch
+          test -s lending.patch
+          git init candidate
+          git -C candidate fetch --depth=1 https://github.com/Part-DB/Part-DB-server.git "$UPSTREAM_REF"
+          git -C candidate checkout --detach FETCH_HEAD
+          git -C candidate rev-parse HEAD > lending-upstream.sha
+          git -C candidate fetch --depth=1 .. "$PATCH_BASE"
+          git -C candidate apply --3way --index ../lending.patch
+          git -C candidate archive "$(git -C candidate write-tree)" > lending-source.tar
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          extensions: mbstring, intl, gd, xsl, gmp, bcmath, pdo_sqlite
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Install dependencies and build assets
+        working-directory: candidate
+        run: |
+          composer install --prefer-dist --no-interaction
+          php bin/console --env=prod cache:warmup -n
+          corepack enable
+          yarn install --frozen-lockfile
+          yarn build
+          tar -C public -cf ../lending-assets.tar build
+
+      - name: Validate the patched application
+        working-directory: candidate
+        run: |
+          php bin/console lint:yaml config --parse-tags
+          php bin/console lint:twig templates --env=prod
+          php bin/console doctrine:schema:validate --skip-sync
+          APP_DEBUG=1 php bin/console cache:clear --env=dev -n
+          composer phpstan
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lending-source
+          path: |
+            lending.patch
+            lending-upstream.sha
+            lending-source.tar
+            lending-assets.tar
+
+  database-tests:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, mysql, mariadb, postgres]
+    env:
+      APP_ENV: test
+      SYMFONY_DEPRECATIONS_HELPER: disabled
+      CHECK_FOR_UPDATES: 'false'
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: lending-source
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          extensions: mbstring, intl, gd, xsl, gmp, bcmath, pdo_sqlite, pdo_mysql, pdo_pgsql
+
+      - name: Prepare the application and database
+        shell: bash
+        env:
+          DATABASE: ${{ matrix.database }}
+        run: |
+          mkdir candidate
+          tar -xf lending-source.tar -C candidate
+          tar -xf lending-assets.tar -C candidate/public
+          case "$DATABASE" in
+            sqlite)
+              echo "DATABASE_URL=sqlite:///$PWD/candidate/var/lending-test.db" >> "$GITHUB_ENV"
+              php -r 'if (!in_array("sqlite", PDO::getAvailableDrivers(), true)) exit(1);'
+              exit
+              ;;
+            mysql)
+              docker run -d --name lending-db -p 127.0.0.1:3306:3306 -e MYSQL_ROOT_PASSWORD=test -e MYSQL_ROOT_HOST=% mysql:8.0
+              echo 'DATABASE_URL=mysql://root:test@127.0.0.1:3306/partdb?serverVersion=8.0' >> "$GITHUB_ENV"
+              health=(mysqladmin -h 127.0.0.1 -uroot -ptest ping)
+              ;;
+            mariadb)
+              docker run -d --name lending-db -p 127.0.0.1:3306:3306 -e MARIADB_ROOT_PASSWORD=test mariadb:10.11
+              echo 'DATABASE_URL=mysql://root:test@127.0.0.1:3306/partdb?serverVersion=10.11.0-MariaDB' >> "$GITHUB_ENV"
+              health=(mariadb-admin -h 127.0.0.1 -uroot -ptest ping)
+              ;;
+            postgres)
+              docker run -d --name lending-db -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=test postgres:14
+              echo 'DATABASE_URL=postgresql://postgres:test@127.0.0.1:5432/partdb?serverVersion=14' >> "$GITHUB_ENV"
+              health=(pg_isready -h 127.0.0.1 -U postgres)
+              ;;
+          esac
+          for i in {1..60}; do
+            if docker exec lending-db "${health[@]}"; then exit 0; fi
+            sleep 2
+          done
+          docker logs lending-db
+          exit 1
+
+      - name: Run migrations and lending tests
+        working-directory: candidate
+        run: |
+          composer install --prefer-dist --no-interaction
+          php bin/console doctrine:database:create --if-not-exists -n
+          php bin/console partdb:oauth:generate-keys -n
+          php bin/console doctrine:migrations:migrate -n
+          php bin/phpunit tests/Lending
+
+  build-image:
+    needs: [prepare, database-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: lending-source
+
+      - name: Build the verified source
+        shell: bash
+        run: |
+          mkdir candidate
+          tar -xf lending-source.tar -C candidate
+          upstream_sha="$(cat lending-upstream.sha)"
+          image="partdb-lending:${upstream_sha:0:12}-${GITHUB_SHA:0:12}"
+          docker build --tag "$image" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "partdb.upstream.revision=$upstream_sha" candidate
+          docker save "$image" | gzip > partdb-lending.tar.gz
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: partdb-lending-image
+          path: partdb-lending.tar.gz
