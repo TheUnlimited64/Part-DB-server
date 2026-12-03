@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} – {{ block('lending_title') }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0">{{ block('lending_title') }}</h1>
+        {% set links = {
+            lending_catalogue: ['lending.catalogue', is_granted('@parts.read') and is_granted('@lending.view_catalogue')],
+            lending_open: ['lending.open', is_granted('@parts.read') and is_granted('@lending.view_availability')],
+            lending_categories: ['lending.categories', is_granted('@categories.edit') and is_granted('@lending.manage_categories')]
+        } %}
+        <nav class="d-flex flex-wrap gap-2" aria-label="{{ 'lending.permissions'|trans }}">
+            {% for route, link in links %}
+                {% if link[1] and app.request.attributes.get('_route') != route %}
+                    <a class="btn btn-outline-secondary" href="{{ path(route) }}">{{ link[0]|trans }}</a>
+                {% endif %}
+            {% endfor %}
+        </nav>
+    </div>
+    {% block lending_content %}{% endblock %}
+{% endblock %}

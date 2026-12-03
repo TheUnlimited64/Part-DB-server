@@ -1,0 +1,19 @@
+{% extends 'lending/base.html.twig' %}
+
+{% block lending_title %}{{ 'lending.checkout'|trans }}{% endblock %}
+
+{% block lending_content %}
+    <h2 class="h5 mb-3">{{ part_name }}</h2>
+    {% if form is null %}
+        <p class="alert alert-warning">{{ 'lending.conflict'|trans }}</p>
+    {% else %}
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.borrower_name) }}
+        {{ form_row(form.borrower_email) }}
+        {{ form_row(form.lent_on) }}
+        {{ form_row(form.due_on) }}
+        <button class="btn btn-primary" type="submit">{{ 'lending.checkout'|trans }}</button>
+        {{ form_end(form) }}
+    {% endif %}
+{% endblock %}

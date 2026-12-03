@@ -101,6 +101,11 @@
                         {% endif %}
                     </li>
                 {% endif %}
+                {% if is_granted('IS_AUTHENTICATED_REMEMBERED') and is_granted('@parts.read') and is_granted('@lending.view_catalogue') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('lending_catalogue') }}">{{ 'lending.catalogue'|trans }}</a>
+                    </li>
+                {% endif %}
             </ul>
 
             {% if is_granted('@parts.read') %}

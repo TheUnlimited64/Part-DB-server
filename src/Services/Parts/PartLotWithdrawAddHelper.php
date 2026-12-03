@@ -108,7 +108,7 @@ final readonly class PartLotWithdrawAddHelper
      * @param  \DateTimeInterface|null  $action_timestamp The optional timestamp, where the action happened. Useful if the action happened in the past, and the log entry is created afterwards.
      * @return PartLot The modified part lot
      */
-    public function add(PartLot $partLot, float $amount, ?string $comment = null, ?\DateTimeInterface $action_timestamp = null): PartLot
+    public function add(PartLot $partLot, float $amount, ?string $comment = null, ?\DateTimeInterface $action_timestamp = null, bool $returnToHomeLocation = false): PartLot
     {
         if ($amount <= 0) {
             throw new \InvalidArgumentException('Amount must be positive');
@@ -122,7 +122,7 @@ final readonly class PartLotWithdrawAddHelper
         }
 
         //Ensure that we can add to the part lot
-        if (!$this->canAdd($partLot)) {
+        if ($partLot->isInstockUnknown() || (!$returnToHomeLocation && !$this->canAdd($partLot))) {
             throw new \RuntimeException("Cannot add to this part lot!");
         }
 

@@ -284,6 +284,14 @@ class ToolsTreeBuilder
             ))->setIcon('fa-fw fa-treeview fa-solid fa-globe');
         }
 
+        if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')
+            && $this->security->isGranted('@parts.read') && $this->security->isGranted('@lending.view_availability')) {
+            $show_nodes[] = (new TreeViewNode(
+                $this->translator->trans('lending.open'),
+                $this->urlGenerator->generate('lending_open')
+            ))->setIcon('fa-fw fa-treeview fa-solid fa-hand-holding');
+        }
+
         if ($this->security->isGranted('@attachments.list_attachments')) {
             $show_nodes[] = (new TreeViewNode(
                 $this->translator->trans('tree.tools.show.all_attachments'),
@@ -307,6 +315,14 @@ class ToolsTreeBuilder
     protected function getSystemNodes(): array
     {
         $nodes = [];
+
+        if ($this->security->isGranted('IS_AUTHENTICATED_REMEMBERED')
+            && $this->security->isGranted('@categories.edit') && $this->security->isGranted('@lending.manage_categories')) {
+            $nodes[] = (new TreeViewNode(
+                $this->translator->trans('lending.categories'),
+                $this->urlGenerator->generate('lending_categories')
+            ))->setIcon('fa-fw fa-treeview fa-solid fa-hand-holding');
+        }
 
         if ($this->security->isGranted('read', new User())) {
             $nodes[] = (new TreeViewNode(

@@ -1,0 +1,38 @@
+{% extends 'lending/base.html.twig' %}
+
+{% block lending_title %}{{ 'lending.catalogue'|trans }}{% endblock %}
+
+{% block lending_content %}
+    {% if items is empty %}
+        <p>{{ 'lending.catalogue_empty'|trans }}</p>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'lending.part'|trans }}</th>
+                        {% if show_availability %}<th scope="col">{{ 'lending.availability'|trans }}</th>{% endif %}
+                        {% if can_checkout %}<th scope="col">{{ 'lending.actions'|trans }}</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <th scope="row"><a href="{{ path('part_info', {id: item.id}) }}">{{ item.name }}</a></th>
+                            {% if show_availability %}<td>{{ ('lending.status.' ~ item.status)|trans }}</td>{% endif %}
+                            {% if can_checkout %}
+                                <td>
+                                    {% if item.checkout %}
+                                        <a class="btn btn-sm btn-primary" href="{{ path('lending_checkout', {id: item.id}) }}">
+                                            {{ 'lending.checkout'|trans }}
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}
